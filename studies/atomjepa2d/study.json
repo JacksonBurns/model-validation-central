@@ -1,0 +1,52 @@
+{
+  "slug": "atomjepa2d",
+  "name": "atomjepa2d",
+  "datasets": [
+    "ExpansionRx",
+    "Biogen ADME"
+  ],
+  "endpoints": 15,
+  "protocol": "5 x 5 GroupKFold over chemical clusters, one fixed holdout, Tukey HSD",
+  "updated": "2026-11-29",
+  "reports": [
+    {
+      "slug": "atomjepa2d",
+      "date": "2026-11-29",
+      "title": "A 2D Atom-JEPA: latent prediction on the D-MPNN graph",
+      "eyebrow": "2D self-supervised pre-training",
+      "question": "Does the Atom-JEPA objective, moved from 3D conformers to the 2D bond graph, carry its fine-tuning result?",
+      "takeaway": "PLACEHOLDER — filled from the sweep once scored",
+      "summary": "Atom-JEPA-2D pretrains a chemprop D-MPNN (d_h 2048, depth 6, RIGR features) by predicting one part of a molecule's latent from another, at atom and subgraph level, then fine-tunes it with the frozen H.1.4 regression recipe. Two arms: single-task per endpoint (375 fits) and masked multitask per assay family with Kendall uncertainty weighting (150 fits), against the five imported reference arms on identical folds. Not a re-run of studies/atom-jepa (3D EquiformerV3).",
+      "finding": "PLACEHOLDER — filled from the sweep once scored",
+      "facts": [
+        {
+          "n": "7",
+          "label": "arms in the Tukey panel"
+        },
+        {
+          "n": "15",
+          "label": "endpoints"
+        },
+        {
+          "n": "525",
+          "label": "fold models fitted here"
+        },
+        {
+          "n": "PLACEHOLDER",
+          "label": "GPU time"
+        }
+      ],
+      "validates": [
+        {
+          "name": "Atom-JEPA (2D adaptation)",
+          "authors": "Petersen, K. H.; Tirsgaard, R. H.; Cornet, F. R. J.; Jordahn, M.; Schmidt, M. N.",
+          "title": "Atom-JEPA: Joint-Embedding Predictive Architecture for 3D Atomistic Systems",
+          "venue": "Preprint, 2026",
+          "label": "arXiv:2610.08400",
+          "url": "https://arxiv.org/abs/2610.08400"
+        }
+      ],
+      "source": "results/report.html"
+    }
+  ]
+}
