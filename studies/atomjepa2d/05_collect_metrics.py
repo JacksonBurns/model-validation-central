@@ -2,13 +2,14 @@
 """Step 5: gather every prediction and reduce it to per-fold statistics.
 
 Reads every tidy prediction file -- the five imported arms and the two
-Atom-JEPA arms -- concatenates them into results/predictions_all.parquet (every
-individual prediction is kept), and computes R^2, Spearman rho and MAE for each
-(endpoint, method, repeat, fold) on the fixed test set ->
-results/fold_metrics.csv, endpoints x 7 x 25 rows when the sweep is complete.
+Atom-JEPA-2D arms -- concatenates them into results/predictions_all.parquet
+(every individual prediction is kept), and computes R^2, Spearman rho and
+MAE for each (endpoint, method, repeat, fold) on the fixed test set ->
+results/fold_metrics.csv, endpoints x 7-8 x 25 rows when the sweeps complete.
 
-The fine-tuned arm's per-fold bookkeeping -- best epoch, validation MAE, wall
-clock, peak GPU memory -- is gathered into results/diagnostics.csv.
+The fitted arms' per-fold bookkeeping -- best epoch, validation loss, wall
+clock, peak GPU memory -- is gathered into results/diagnostics.csv
+(both atomjepa2d_st and atomjepa2d_mt).
 
 Runs against a partial sweep as well; it reports what is missing rather than
 failing, so progress can be checked while step 4 is still going.
@@ -38,7 +39,8 @@ def load_predictions() -> pd.DataFrame:
 
 
 def load_diagnostics() -> pd.DataFrame | None:
-    paths = sorted(cfg.DIAG_DIR.glob(f"{cfg.FT_METHOD}_*.json"))
+    paths = sorted(cfg.DIAG_DIR.glob(f"{cfg.ST_METHOD}_*.json")) \
+        + sorted(cfg.DIAG_DIR.glob(f"{cfg.MT_METHOD}_*.json"))
     if not paths:
         return None
     rows = [json.loads(p.read_text()) for p in paths]
