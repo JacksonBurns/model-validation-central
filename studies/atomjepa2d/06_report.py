@@ -305,11 +305,12 @@ def delta_atomjepa(metrics: pd.DataFrame, endpoints: list[str]) -> None:
         ax.set_yticklabels(endpoints)
         ax.invert_yaxis()
         better = "higher" if cfg.METRIC_HIGHER_IS_BETTER[metric] else "lower"
-        ax.set_xlabel(f"Atom-JEPA fine-tuned minus comparator, {cfg.METRIC_LABELS[metric]}  "
-                      f"(right = Atom-JEPA {better}, better)")
+        label = cfg.METHOD_LABELS[FOCUS]
+        ax.set_xlabel(f"{label} minus comparator, {cfg.METRIC_LABELS[metric]}  "
+                      f"(right = {label} {better}, better)")
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12 - 0.25 / len(endpoints)),
                   ncol=2, fontsize=8, frameon=False)
-        ax.set_title(f"{cfg.ACTIVE.label}: Atom-JEPA fine-tuned against each arm, "
+        ax.set_title(f"{cfg.ACTIVE.label}: {label} against each arm, "
                      "mean over 25 paired folds, 95% CI")
         save(fig, f"delta_atomjepa_{metric}")
 
