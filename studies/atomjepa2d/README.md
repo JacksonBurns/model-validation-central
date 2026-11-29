@@ -109,6 +109,23 @@ Provenance of every fit: one `section="mvc"` row per fold-fit in
 params + seed + wall_s + best_epoch + sizes), and
 `diagnostics/<ds>/atomjepa2d_{st,mt}_<unit>_r<r>_f<f>.json` per cell.
 
+## Results
+
+See `results/<ds>/tables/summary.md` (mean +/- sd per endpoint x arm x
+metric, Tukey-tagged) and `~/src/mvc-exploration/results_atomjepa2d{,_mt}/`
+(head-to-head, ranks, win/tie/loss). Cross-protocol summary:
+`~/chemeleon-working/models/atomjepa_2d/MVC_RESULTS.md`.
+
+One regime note, measured not tuned: on the smallest Biogen endpoints
+(LOG_RPPB, LOG_HPPB: ~90 train molecules per fold, ~2 optimizer
+steps/epoch) the frozen 50-epoch recipe underfits — best_epoch pins to
+the cap (91-95% of folds), the EMA-0.99 horizon spans the whole run, and
+20 of the 50 epochs are freeze + warmup. The single-task arm is the
+driver's native shape at the recipe's operating point; the multitask arm
+is the protocol's own lever on exactly this (10-20x more training rows
+per family fit), which is why the repo prices ``chemprop`` vs
+``chemprop_st`` as separate arms and why we ship both.
+
 ## Attribution
 
 Data sets: ExpansionRx — Expansion Therapeutics + OpenADMET, CC BY 4.0
