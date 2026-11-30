@@ -198,6 +198,7 @@ CHEMELEON_METHOD = "chemeleon"
 MONROE_METHOD = "monroe"
 ST_METHOD = "atomjepa2d_st"
 MT_METHOD = "atomjepa2d_mt"
+FT3D_METHOD = "atomjepa_ft"  # published 3D Atom-JEPA (EquiformerV3), predictions imported zero-compute
 
 # The arms imported from the source comparison, and whether each writes one
 # prediction file per endpoint (single-task) or one per assay family.
@@ -207,6 +208,7 @@ BASELINE_IS_SINGLE_TASK = {
     CHEMPROP_MT_METHOD: False,
     CHEMELEON_METHOD: False,
     MONROE_METHOD: True,
+    FT3D_METHOD: True,
 }
 BASELINE_METHODS = list(BASELINE_IS_SINGLE_TASK)
 
@@ -216,6 +218,7 @@ METHOD_LABELS = {
     CHEMPROP_MT_METHOD: "ChemProp multi-task",
     CHEMELEON_METHOD: "ChemProp + CheMeleon",
     MONROE_METHOD: "Monroe + TabPFN 3",
+    FT3D_METHOD: "Atom-JEPA 3D (published)",
     ST_METHOD: "Atom-JEPA-2D single-task",
     MT_METHOD: "Atom-JEPA-2D multi-task",
 }
@@ -228,6 +231,8 @@ METHODS = [LGBM_METHOD, CHEMPROP_ST_METHOD, CHEMPROP_MT_METHOD,
            CHEMELEON_METHOD, MONROE_METHOD, ST_METHOD]
 if (PRED_DIR / MT_METHOD).exists() and any((PRED_DIR / MT_METHOD).glob("*.csv")):
     METHODS.append(MT_METHOD)
+if (PRED_DIR / FT3D_METHOD).exists() and any((PRED_DIR / FT3D_METHOD).glob("*.csv")):
+    METHODS.append(FT3D_METHOD)
 
 # FT_METHOD is the arm whose per-fold diagnostics 05_collect_metrics.py gathers.
 FT_METHOD = ST_METHOD

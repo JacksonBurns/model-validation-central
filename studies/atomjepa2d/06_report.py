@@ -60,6 +60,7 @@ PALETTE = {
     # One encoder, two heads: single-task deep, multitask lightened.
     cfg.ST_METHOD: "#B5452A",
     cfg.MT_METHOD: "#E8A98C",
+    cfg.FT3D_METHOD: "#5B8C5A",
 }
 FOCUS = cfg.ST_METHOD
 

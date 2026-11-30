@@ -1,0 +1,5 @@
+dataset,host,gpu,mode,folds,median_min,total_h,median_best_epoch,peak_mem_gb
+Biogen ADME,bolin,Quadro RTX 6000,mt,75,3.6473333333333335,4.518827777777778,40.0,1.60093184
+Biogen ADME,bolin,Quadro RTX 6000,st,150,2.6245833333333337,7.0761055555555545,43.0,1.982989824
+ExpansionRx,bolin,Quadro RTX 6000,mt,75,5.086,6.860322222222222,50.0,1.691773952
+ExpansionRx,bolin,Quadro RTX 6000,st,225,4.871833333333333,21.198319444444447,47.0,1.981498368
