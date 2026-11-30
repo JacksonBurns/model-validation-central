@@ -50,6 +50,14 @@ COMPARISONS = [
     (cfg.LGBM_METHOD, cfg.ST_METHOD),
     (cfg.ST_METHOD, cfg.MT_METHOD),
 ]
+# mtc joins once its sweep is complete: the custom multitask arm against the
+# arms it must beat, and against its own multitask baseline.
+if cfg.MTC_METHOD in cfg.METHODS:
+    COMPARISONS += [
+        (cfg.MT_METHOD, cfg.MTC_METHOD),
+        (cfg.CHEMELEON_METHOD, cfg.MTC_METHOD),
+        (cfg.MONROE_METHOD, cfg.MTC_METHOD),
+    ]
 
 PALETTE = {
     cfg.LGBM_METHOD: "#4C72B0",
@@ -60,6 +68,7 @@ PALETTE = {
     # One encoder, two heads: single-task deep, multitask lightened.
     cfg.ST_METHOD: "#B5452A",
     cfg.MT_METHOD: "#E8A98C",
+    cfg.MTC_METHOD: "#D62728",
     cfg.FT3D_METHOD: "#5B8C5A",
 }
 FOCUS = cfg.ST_METHOD

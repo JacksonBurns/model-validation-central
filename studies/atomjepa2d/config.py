@@ -198,6 +198,7 @@ CHEMELEON_METHOD = "chemeleon"
 MONROE_METHOD = "monroe"
 ST_METHOD = "atomjepa2d_st"
 MT_METHOD = "atomjepa2d_mt"
+MTC_METHOD = "atomjepa2d_mtc"
 FT3D_METHOD = "atomjepa_ft"  # published 3D Atom-JEPA (EquiformerV3), predictions imported zero-compute
 
 # The arms imported from the source comparison, and whether each writes one
@@ -221,6 +222,7 @@ METHOD_LABELS = {
     FT3D_METHOD: "Atom-JEPA 3D (published)",
     ST_METHOD: "Atom-JEPA-2D single-task",
     MT_METHOD: "Atom-JEPA-2D multi-task",
+    MTC_METHOD: "Atom-JEPA-2D MT Custom",
 }
 
 ALL_METHODS = list(METHOD_LABELS)
@@ -231,6 +233,8 @@ METHODS = [LGBM_METHOD, CHEMPROP_ST_METHOD, CHEMPROP_MT_METHOD,
            CHEMELEON_METHOD, MONROE_METHOD, ST_METHOD]
 if (PRED_DIR / MT_METHOD).exists() and any((PRED_DIR / MT_METHOD).glob("*.csv")):
     METHODS.append(MT_METHOD)
+if (PRED_DIR / MTC_METHOD).exists() and any((PRED_DIR / MTC_METHOD).glob("*.csv")):
+    METHODS.append(MTC_METHOD)
 if (PRED_DIR / FT3D_METHOD).exists() and any((PRED_DIR / FT3D_METHOD).glob("*.csv")):
     METHODS.append(FT3D_METHOD)
 

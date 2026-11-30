@@ -40,7 +40,8 @@ def load_predictions() -> pd.DataFrame:
 
 def load_diagnostics() -> pd.DataFrame | None:
     paths = sorted(cfg.DIAG_DIR.glob(f"{cfg.ST_METHOD}_*.json")) \
-        + sorted(cfg.DIAG_DIR.glob(f"{cfg.MT_METHOD}_*.json"))
+        + sorted(cfg.DIAG_DIR.glob(f"{cfg.MT_METHOD}_*.json")) \
+        + sorted(cfg.DIAG_DIR.glob(f"{cfg.MTC_METHOD}_*.json"))
     if not paths:
         return None
     rows = [json.loads(p.read_text()) for p in paths]

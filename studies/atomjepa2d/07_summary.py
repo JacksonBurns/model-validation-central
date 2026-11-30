@@ -30,9 +30,11 @@ from scipy.stats import spearmanr, ttest_rel
 import config as cfg
 
 ST, MT = cfg.ST_METHOD, cfg.MT_METHOD
+MTC = cfg.MTC_METHOD
 PAIRS = [(ST, cfg.MONROE_METHOD), (ST, cfg.CHEMELEON_METHOD),
          (ST, cfg.CHEMPROP_MT_METHOD), (ST, cfg.CHEMPROP_ST_METHOD),
-         (ST, cfg.LGBM_METHOD), (MT, ST), (MT, cfg.CHEMELEON_METHOD)]
+         (ST, cfg.LGBM_METHOD), (MT, ST), (MT, cfg.CHEMELEON_METHOD),
+         (MTC, MT), (MTC, cfg.CHEMELEON_METHOD), (MTC, cfg.MONROE_METHOD)]
 OUT = cfg.PROJECT_DIR / "results"
 
 
@@ -85,9 +87,11 @@ def levers(metrics: pd.DataFrame) -> pd.DataFrame:
             "dataset": ds, "endpoint": endpoint,
             "pretrain_r2": d(ST, cfg.CHEMPROP_ST_METHOD, None, "r2"),
             "multitask_r2": d(MT, ST, None, "r2"),
+            "custom_r2": d(MTC, MT, None, "r2"),
             "net_r2": d(ST, cfg.LGBM_METHOD, None, "r2"),
             "pretrain_mae": d(cfg.CHEMPROP_ST_METHOD, ST, None, "mae"),
             "multitask_mae": d(ST, MT, None, "mae"),
+            "custom_mae": d(MT, MTC, None, "mae"),
             "net_mae": d(cfg.LGBM_METHOD, ST, None, "mae"),
         })
     return pd.DataFrame(rows)
@@ -144,7 +148,9 @@ def main() -> None:
     print(lv.round(3).to_string(index=False))
     for d, g in lv.groupby("dataset"):
         print(f"  {d} median R2: pre-training {g.pretrain_r2.median():+.3f}, "
-              f"multitask {g.multitask_r2.median():+.3f}, net over lgbm {g.net_r2.median():+.3f}")
+              f"multitask {g.multitask_r2.median():+.3f}, "
+              f"mtc over mt {g['custom_r2'].median():+.3f}, "
+              f"net over lgbm {g.net_r2.median():+.3f}")
     print()
 
     sz, stats = size(lv)
