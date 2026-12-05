@@ -82,6 +82,11 @@ def levers(metrics: pd.DataFrame) -> pd.DataFrame:
         def d(m, a, b, col, flip=False):
             if m not in g.index:
                 return np.nan
+            # panel has no MTC (custom-loss multitask) arm; guard baseline lookups
+            if a not in g.index:
+                return np.nan
+            if b is not None and b not in g.index:
+                return np.nan
             v = g.loc[m, col] - g.loc[a, col] if b is None else g.loc[m, col] - g.loc[b, col]
             return -v if flip else v
         rows.append({
