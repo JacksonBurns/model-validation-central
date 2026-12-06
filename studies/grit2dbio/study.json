@@ -1,0 +1,12 @@
+{
+  "slug": "atomjepa2dbio",
+  "name": "grit2dbio",
+  "datasets": [
+    "ExpansionRx",
+    "Biogen ADME"
+  ],
+  "endpoints": 15,
+  "protocol": "5 x 5 GroupKFold over chemical clusters, one fixed holdout, Tukey HSD",
+  "updated": "2026-12-04",
+  "reports": []
+}
